@@ -1,9 +1,13 @@
+require("dotenv").config();
 import { defineConfig } from "cypress";
 
 export default defineConfig({
   e2e: {
-    setupNodeEvents(on, config) {
-      // implement node event listeners here
-    },
+    baseUrl: process.env.BASE_URL,
+    chromeWebSecurity: false,
+  },
+  env: {
+    VALID_USER_LOGIN: process.env.VALID_USER_LOGIN,
+    VALID_USER_PASSWORD: process.env.VALID_USER_PASSWORD,
   },
 });

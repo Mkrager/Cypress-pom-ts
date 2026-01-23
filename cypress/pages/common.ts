@@ -3,7 +3,7 @@ abstract class Common {
     cy.visit(path);
   }
 
-  asserrUrl(expectedUrl) {
+  assertUrl(expectedUrl: string) {
     cy.url().should("include", expectedUrl);
   }
 }
