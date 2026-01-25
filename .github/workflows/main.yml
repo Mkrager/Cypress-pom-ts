@@ -2,7 +2,7 @@ name: Run Cypress Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
   pull_request:
   workflow_dispatch:
 
@@ -22,6 +22,6 @@ jobs:
       - name: Run Cypress
         run: npx cypress run
         env:
-          BASE_URL: "https://www.saucedemo.com"
-          VALID_USER_LOGIN: "standard_user"
-          VALID_USER_PASSWORD: "secret_sauce"
+          BASE_URL: ${{ secrets.BASE_URL }}
+          VALID_USER_LOGIN: ${{ secrets.VALID_USER_LOGIN }}
+          VALID_USER_PASSWORD: ${{ secrets.VALID_USER_PASSWORD }}
