@@ -1,24 +1,23 @@
+import { getEnvVariables } from "../support/getEnvVariables";
 import LoginPage from "../pages/loginPage";
 
 describe("Login Tests", () => {
+  const username = getEnvVariables.validUserLogin;
+  const invalidUsername = "invalidUserName";
+  const password = getEnvVariables.validUserPassword;
+
   beforeEach(() => {
     cy.visit("/");
   });
 
   it("should login with valid credentials", () => {
-    const username = Cypress.env("VALID_USER_LOGIN");
-    const password = Cypress.env("VALID_USER_PASSWORD");
-
     LoginPage.login(username, password);
 
     cy.get(".title").should("have.text", "Products");
   });
 
   it("should not login with invalid credentials", () => {
-    const username = "invalid username";
-    const password = Cypress.env("VALID_USER_PASSWORD");
-
-    LoginPage.login(username, password);
+    LoginPage.login(invalidUsername, password);
 
     cy.get("h3").should(
       "have.text",

@@ -1,3 +1,4 @@
+import { getEnvVariables } from "../support/getEnvVariables";
 import Common from "./common";
 
 class LoginPage extends Common {
@@ -19,8 +20,8 @@ class LoginPage extends Common {
 
   loginWithValidData() {
     super.openPage("/");
-    this.enterUsername(Cypress.env("VALID_USER_LOGIN"));
-    this.enterPassword(Cypress.env("VALID_USER_PASSWORD"));
+    this.enterUsername(getEnvVariables.validUserLogin);
+    this.enterPassword(getEnvVariables.validUserPassword);
     this.clickLogin();
   }
 }
