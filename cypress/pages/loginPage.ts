@@ -5,6 +5,7 @@ class LoginPage extends Common {
   usernameField = () => cy.get("#user-name");
   passwordField = () => cy.get("#password");
   loginButton = () => cy.get("#login-button");
+  loginErrorMessage = () => cy.get("h3");
 
   enterUsername = (username) => this.usernameField().clear().type(username);
 
@@ -12,18 +13,18 @@ class LoginPage extends Common {
 
   clickLogin = () => this.loginButton().click();
 
-  login(username, password) {
+  login = (username, password) => {
     this.enterUsername(username);
     this.enterPassword(password);
     this.clickLogin();
-  }
+  };
 
-  loginWithValidData() {
+  loginWithValidData = () => {
     super.openPage("/");
     this.enterUsername(getEnvVariables.validUserLogin);
     this.enterPassword(getEnvVariables.validUserPassword);
     this.clickLogin();
-  }
+  };
 }
 
 export default new LoginPage();

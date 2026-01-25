@@ -1,5 +1,6 @@
 import { getEnvVariables } from "../support/getEnvVariables";
-import LoginPage from "../pages/loginPage";
+import loginPage from "../pages/loginPage";
+import inventoryPage from "../pages/inventoryPage";
 
 describe("Login Tests", () => {
   const username = getEnvVariables.validUserLogin;
@@ -7,21 +8,23 @@ describe("Login Tests", () => {
   const password = getEnvVariables.validUserPassword;
 
   beforeEach(() => {
-    cy.visit("/");
+    loginPage.openPage;
   });
 
   it("should login with valid credentials", () => {
-    LoginPage.login(username, password);
+    loginPage.login(username, password);
 
-    cy.get(".title").should("have.text", "Products");
+    inventoryPage.title().should("have.text", "Products");
   });
 
   it("should not login with invalid credentials", () => {
-    LoginPage.login(invalidUsername, password);
+    loginPage.login(invalidUsername, password);
 
-    cy.get("h3").should(
-      "have.text",
-      "Epic sadface: Username and password do not match any user in this service",
-    );
+    loginPage
+      .loginErrorMessage()
+      .should(
+        "have.text",
+        "Epic sadface: Username and password do not match any user in this service",
+      );
   });
 });

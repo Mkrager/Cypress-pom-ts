@@ -1,14 +1,14 @@
-import LoginPage from "../pages/loginPage";
+import loginPage from "../pages/loginPage";
 
 describe("Sidebar tests", () => {
   beforeEach(() => {
-    LoginPage.loginWithValidData();
+    loginPage.loginWithValidData();
   });
 
   it("should logout user", () => {
-    LoginPage.clickSideBar();
-    LoginPage.clickLogout();
+    loginPage.clickSideBar();
+    loginPage.clickLogout();
 
-    LoginPage.assertUrl("/");
+    loginPage.assertUrl("/");
   });
 });

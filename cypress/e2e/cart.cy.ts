@@ -1,42 +1,46 @@
-import LoginPage from "../pages/loginPage";
-import InventoryPage from "../pages/inventoryPage";
-import ShoppingCartPage from "../pages/shoppingCartPage";
+import loginPage from "../pages/loginPage";
+import inventoryPage from "../pages/inventoryPage";
+import shoppingCartPage from "../pages/shoppingCartPage";
 
 describe("Shopping cart tests", () => {
   beforeEach(() => {
-    LoginPage.loginWithValidData();
+    loginPage.loginWithValidData();
   });
 
   it("should return to inventory from cart", () => {
-    ShoppingCartPage.clickShoppingCartIcon();
-    ShoppingCartPage.clickContinueShoppingButton();
+    shoppingCartPage.clickShoppingCartIcon();
+    shoppingCartPage.clickContinueShoppingButton();
 
-    ShoppingCartPage.assertUrl("/inventory.html");
+    shoppingCartPage.assertUrl("/inventory.html");
   });
 
   it("should succesffuly create order", () => {
-    InventoryPage.clickAddToCart();
-    ShoppingCartPage.clickShoppingCartIcon();
-    ShoppingCartPage.clickCheckout();
+    inventoryPage.clickAddToCart();
+    shoppingCartPage.clickShoppingCartIcon();
+    shoppingCartPage.clickCheckout();
 
-    ShoppingCartPage.enterFirstName("firstName");
-    ShoppingCartPage.enterLastName("lastName");
-    ShoppingCartPage.enterPostalCode("postalCode");
-    ShoppingCartPage.clickContinue();
-    ShoppingCartPage.clickFinish();
+    shoppingCartPage.enterFirstName("firstName");
+    shoppingCartPage.enterLastName("lastName");
+    shoppingCartPage.enterPostalCode("postalCode");
+    shoppingCartPage.clickContinue();
+    shoppingCartPage.clickFinish();
 
-    cy.get(".complete-header").should("have.text", "Thank you for your order!");
+    shoppingCartPage
+      .completeMessageHeader()
+      .should("have.text", "Thank you for your order!");
   });
 
   it("should throw empty lastName validation error when create order", () => {
-    InventoryPage.clickAddToCart();
-    ShoppingCartPage.clickShoppingCartIcon();
-    ShoppingCartPage.clickCheckout();
+    inventoryPage.clickAddToCart();
+    shoppingCartPage.clickShoppingCartIcon();
+    shoppingCartPage.clickCheckout();
 
-    ShoppingCartPage.enterFirstName("firstName");
-    ShoppingCartPage.enterPostalCode("postalCode");
-    ShoppingCartPage.clickContinue();
+    shoppingCartPage.enterFirstName("firstName");
+    shoppingCartPage.enterPostalCode("postalCode");
+    shoppingCartPage.clickContinue();
 
-    cy.get("h3").should("have.text", "Error: Last Name is required");
+    shoppingCartPage
+      .completeMessageHeader()
+      .should("have.text", "Error: Last Name is required");
   });
 });

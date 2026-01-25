@@ -8,6 +8,8 @@ class ShoppingCartPage extends Common {
   firstNameField = () => cy.get("#first-name");
   lastNameField = () => cy.get("#last-name");
   postalCodeField = () => cy.get("#postal-code");
+  completeMessageHeader = () => cy.get(".complete-header");
+  orderErrorMessage = () => cy.get("h3");
 
   enterFirstName = (firstName) => this.firstNameField().clear().type(firstName);
 
@@ -22,9 +24,8 @@ class ShoppingCartPage extends Common {
 
   clickFinish = () => this.finishButton().click();
 
-  clickContinueShoppingButton() {
+  clickContinueShoppingButton = () =>
     this.continueShoppingButton().should("be.visible").click();
-  }
 }
 
 export default new ShoppingCartPage();

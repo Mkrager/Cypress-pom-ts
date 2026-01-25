@@ -1,50 +1,50 @@
-import InventortPage from "../pages/inventoryPage";
-import LoginPage from "../pages/loginPage";
+import inventortPage from "../pages/inventoryPage";
+import loginPage from "../pages/loginPage";
 
 describe("Add and remove from shopping Cart Tests", () => {
   beforeEach(() => {
-    LoginPage.loginWithValidData();
+    loginPage.loginWithValidData();
   });
 
   it("should add item to cart", () => {
-    InventortPage.clickAddToCart();
-    InventortPage.cartIconHasItems();
+    inventortPage.clickAddToCart();
+    inventortPage.cartIconHasItems();
   });
 
   it("should remove item from cart", () => {
-    InventortPage.clickAddToCart();
-    InventortPage.clickRemoveFromCart();
-    InventortPage.cartIconIsEmpty();
+    inventortPage.clickAddToCart();
+    inventortPage.clickRemoveFromCart();
+    inventortPage.cartIconIsEmpty();
   });
 
   it("should sort products by z-a", () => {
-    InventortPage.selectProductSort("za");
+    inventortPage.selectProductSort("za");
 
-    InventortPage.getFirstAndLastProductNames().then(({ first, last }) => {
+    inventortPage.getFirstAndLastProductNames().then(({ first, last }) => {
       expect(first.localeCompare(last)).to.be.greaterThan(0);
     });
   });
 
   it("should sort products by a-z", () => {
-    InventortPage.selectProductSort("az");
+    inventortPage.selectProductSort("az");
 
-    InventortPage.getFirstAndLastProductNames().then(({ first, last }) => {
+    inventortPage.getFirstAndLastProductNames().then(({ first, last }) => {
       expect(last.localeCompare(first)).to.be.greaterThan(0);
     });
   });
 
   it("should sort products low-hight", () => {
-    InventortPage.selectProductSort("lohi");
+    inventortPage.selectProductSort("lohi");
 
-    InventortPage.getFirstAndLastPrices().then(({ first, last }) => {
+    inventortPage.getFirstAndLastPrices().then(({ first, last }) => {
       expect(first).to.be.lessThan(last);
     });
   });
 
   it("should sort products hight-low", () => {
-    InventortPage.selectProductSort("hilo");
+    inventortPage.selectProductSort("hilo");
 
-    InventortPage.getFirstAndLastPrices().then(({ first, last }) => {
+    inventortPage.getFirstAndLastPrices().then(({ first, last }) => {
       expect(last).to.be.lessThan(first);
     });
   });
