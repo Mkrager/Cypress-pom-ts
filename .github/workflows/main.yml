@@ -12,12 +12,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 18.16
+
       - run: npm ci
-      - run: npx cypress run
-      env:
-        BASE_URL: "https://www.saucedemo.com"
-        VALID_USER_LOGIN: "standard_user"
-        VALID_USER_PASSWORD: "secret_sauce"
+
+      - name: Run Cypress
+        run: npx cypress run
+        env:
+          BASE_URL: "https://www.saucedemo.com"
+          VALID_USER_LOGIN: "standard_user"
+          VALID_USER_PASSWORD: "secret_sauce"
