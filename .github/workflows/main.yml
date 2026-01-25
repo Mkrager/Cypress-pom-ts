@@ -17,3 +17,7 @@ jobs:
           node-version: 18.16
       - run: npm ci
       - run: npx cypress run
+      env:
+        BASE_URL: "https://www.saucedemo.com"
+        VALID_USER_LOGIN: "standard_user"
+        VALID_USER_PASSWORD: "secret_sauce"
