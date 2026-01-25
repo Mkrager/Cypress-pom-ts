@@ -8,7 +8,7 @@ describe("Login Tests", () => {
   const password = getEnvVariables.validUserPassword;
 
   beforeEach(() => {
-    loginPage.openPage;
+    loginPage.openPage("/");
   });
 
   it("should login with valid credentials", () => {

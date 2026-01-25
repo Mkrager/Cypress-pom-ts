@@ -40,7 +40,7 @@ describe("Shopping cart tests", () => {
     shoppingCartPage.clickContinue();
 
     shoppingCartPage
-      .completeMessageHeader()
+      .orderErrorMessage()
       .should("have.text", "Error: Last Name is required");
   });
 });
