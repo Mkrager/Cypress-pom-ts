@@ -1,7 +1,6 @@
 import LoginPage from "../pages/loginPage";
 import InventoryPage from "../pages/inventoryPage";
 import ShoppingCartPage from "../pages/shoppingCartPage";
-import HeaderSection from "../pages/headerSection";
 
 describe("Shopping cart tests", () => {
   beforeEach(() => {
@@ -9,7 +8,7 @@ describe("Shopping cart tests", () => {
   });
 
   it("should return to inventory from cart", () => {
-    HeaderSection.clickShoppingCartIcon();
+    ShoppingCartPage.clickShoppingCartIcon();
     ShoppingCartPage.clickContinueShoppingButton();
 
     ShoppingCartPage.assertUrl("/inventory.html");
@@ -17,7 +16,7 @@ describe("Shopping cart tests", () => {
 
   it("should succesffuly create order", () => {
     InventoryPage.clickAddToCart();
-    HeaderSection.clickShoppingCartIcon();
+    ShoppingCartPage.clickShoppingCartIcon();
     ShoppingCartPage.clickCheckout();
 
     ShoppingCartPage.enterFirstName("firstName");
@@ -31,7 +30,7 @@ describe("Shopping cart tests", () => {
 
   it("should throw empty lastName validation error when create order", () => {
     InventoryPage.clickAddToCart();
-    HeaderSection.clickShoppingCartIcon();
+    ShoppingCartPage.clickShoppingCartIcon();
     ShoppingCartPage.clickCheckout();
 
     ShoppingCartPage.enterFirstName("firstName");

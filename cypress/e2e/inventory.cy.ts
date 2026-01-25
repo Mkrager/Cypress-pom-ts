@@ -1,6 +1,5 @@
 import InventortPage from "../pages/inventoryPage";
 import LoginPage from "../pages/loginPage";
-import HeaderSection from "../pages/headerSection";
 
 describe("Add and remove from shopping Cart Tests", () => {
   beforeEach(() => {
@@ -9,13 +8,13 @@ describe("Add and remove from shopping Cart Tests", () => {
 
   it("should add item to cart", () => {
     InventortPage.clickAddToCart();
-    HeaderSection.cartIconHasItems();
+    InventortPage.cartIconHasItems();
   });
 
   it("should remove item from cart", () => {
     InventortPage.clickAddToCart();
     InventortPage.clickRemoveFromCart();
-    HeaderSection.cartIconIsEmpty();
+    InventortPage.cartIconIsEmpty();
   });
 
   it("should sort products by z-a", () => {

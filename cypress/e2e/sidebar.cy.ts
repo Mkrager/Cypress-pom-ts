@@ -1,4 +1,3 @@
-import SideBarSection from "../pages/headerSection";
 import LoginPage from "../pages/loginPage";
 
 describe("Sidebar tests", () => {
@@ -7,9 +6,9 @@ describe("Sidebar tests", () => {
   });
 
   it("should logout user", () => {
-    SideBarSection.clickSideBar();
-    SideBarSection.clickLogout();
+    LoginPage.clickSideBar();
+    LoginPage.clickLogout();
 
-    SideBarSection.assertUrl("/");
+    LoginPage.assertUrl("/");
   });
 });
