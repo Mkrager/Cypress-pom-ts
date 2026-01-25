@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
 
       - name: Run Cypress
-        run: npx cypress run
+        run: npm run cypress-smoke
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           VALID_USER_LOGIN: ${{ secrets.VALID_USER_LOGIN }}
