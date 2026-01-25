@@ -15,6 +15,24 @@ class InventoryPage extends Common {
   selectProductSort(valueOrText) {
     this.productSortSelect().select(valueOrText);
   }
+
+  getFirstAndLastProductNames() {
+    return cy.get(".inventory_item_name").then(($items) => {
+      return {
+        first: $items.first().text(),
+        last: $items.last().text(),
+      };
+    });
+  }
+
+  getFirstAndLastPrices() {
+    return cy.get(".inventory_item_price").then(($prices) => {
+      return {
+        first: parseFloat($prices.first().text().replace("$", "")),
+        last: parseFloat($prices.last().text().replace("$", "")),
+      };
+    });
+  }
 }
 
 export default new InventoryPage();
